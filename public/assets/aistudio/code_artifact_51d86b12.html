@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تصميم بطاقة اشتراك صالة كمال الأجسام</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-ui: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      --font-card-ar: 'Amiri', 'IBM Plex Sans Arabic', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background-color: #0b0c0e;
+      color: #f4f4f5;
+      min-height: 100vh;
+    }
+
+    .font-mono-num {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .font-arabic-luxury {
+      font-family: var(--font-card-ar);
+      font-feature-settings: "swsh" 1, "cswh" 1, "calt" 1, "liga" 1;
+      letter-spacing: 0;
+    }
+
+    /* Standard CR80 Bank Card Ratio: 85.6mm x 53.98mm (1.5858 : 1) */
+    .card-stage {
+      perspective: 1200px;
+    }
+
+    .bank-card {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      aspect-ratio: 85.6 / 53.98;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 18px 13px 18px;
+      user-select: none;
+    }
+
+    .bank-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Matte Dark Edition — Zero Glow, Zero Glare */
+    .bank-card.edition-dark {
+      background: #121316;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.75);
+      color: #ffffff;
+    }
+
+    .edition-dark .card-texture {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    .edition-dark .grid-cell,
+    .edition-dark .grid-cell-meta {
+      background: #181a1f;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .edition-dark .cell-label {
+      color: #9ca3af;
+    }
+
+    .edition-dark .cell-value-name,
+    .edition-dark .cell-value-meta {
+      color: #f9fafb;
+    }
+
+    .edition-dark .barcode-strip {
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Matte White Edition — Clean Porcelain Finish */
+    .bank-card.edition-white {
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.45);
+      color: #111215;
+    }
+
+    .edition-white .card-texture {
+      background-image:
+        linear-gradient(rgba(17, 18, 21, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 18, 21, 0.03) 1px, transparent 1px);
+    }
+
+    .edition-white .grid-cell,
+    .edition-white .grid-cell-meta {
+      background: #f6f7f9;
+      border: 1px solid #e4e4e7;
+    }
+
+    .edition-white .cell-label {
+      color: #52525b;
+    }
+
+    .edition-white .cell-value-name,
+    .edition-white .cell-value-meta {
+      color: #111215;
+    }
+
+    .edition-white .barcode-strip {
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+    }
+
+    /* Subtle architectural grid texture */
+    .card-texture {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-size: 20px 20px;
+    }
+
+    /* Professional Grid System inside card */
+    .card-grid-names {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .card-grid-meta {
+      display: grid;
+      grid-template-columns: 1.05fr 0.82fr 1.28fr 0.85fr;
+      gap: 6px;
+    }
+
+    .grid-cell {
+      border-radius: 8px;
+      padding: 5px 10px 6px 10px;
+      min-width: 0;
+    }
+
+    .grid-cell-meta {
+      border-radius: 8px;
+      padding: 5px 7px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cell-label {
+      font-family: var(--font-ui);
+      font-size: 8.5px;
+      line-height: 1.2;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cell-value-name {
+      font-family: var(--font-card-ar);
+      font-feature-settings: "swsh" 1, "cswh" 1, "calt" 1;
+      font-size: 17px;
+      line-height: 1.25;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .cell-value-meta {
+      font-size: 10.5px;
+      line-height: 1.35;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+      text-align: right;
+    }
+
+    .cell-value-days {
+      font-family: var(--font-card-ar);
+      font-feature-settings: "swsh" 1, "cswh" 1, "calt" 1;
+      font-size: 13px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    /* Barcode Strip */
+    .barcode-strip {
+      position: relative;
+      border-radius: 7px;
+      padding: 5px 10px 3px 10px;
+      overflow: hidden;
+    }
+
+    /* Laser scan animation */
+    .scan-laser {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #dc2626;
+      left: -10%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scan-laser.scanning {
+      animation: laserSweep 0.6s ease-in-out;
+    }
+
+    @keyframes laserSweep {
+      0% { left: -5%; opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { left: 105%; opacity: 0; }
+    }
+
+    .days-flash {
+      animation: subtlePulse 0.45s ease;
+    }
+
+    @keyframes subtlePulse {
+      0% { opacity: 1; }
+      45% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    /* Print exact CR80 bank card size */
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0;
+        padding: 15mm;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-container {
+        display: flex !important;
+        flex-direction: column;
+        gap: 10mm;
+        justify-content: center;
+        align-items: center;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      .card-wrapper-hidden {
+        display: none !important;
+      }
+      .bank-card {
+        width: 85.6mm !important;
+        max-width: 85.6mm !important;
+        height: 53.98mm !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        transform: none !important;
+      }
+    }
+
+    /* Responsive tweaks for smaller screens */
+    @media (max-width: 460px) {
+      .bank-card {
+        padding: 11px 12px 9px 12px;
+        border-radius: 13px;
+      }
+      .cell-label {
+        font-size: 7.5px;
+      }
+      .cell-value-name {
+        font-size: 14px;
+      }
+      .cell-value-meta {
+        font-size: 8.5px;
+      }
+      .cell-value-days {
+        font-size: 10.5px;
+      }
+      .grid-cell {
+        padding: 4px 6px;
+      }
+      .grid-cell-meta {
+        padding: 4px 4px;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-zinc-700">
+  <!-- Toast notification -->
+  <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2 bg-zinc-900 border border-zinc-700 text-zinc-100 px-4 py-2.5 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2">
+    <span id="toastDot" class="w-2 h-2 rounded-full bg-zinc-200"></span>
+    <span id="toastMsg">تم تحديث البطاقة</span>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Top Bar -->
+    <header class="no-print flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-zinc-800">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="2" y="5" width="20" height="14" rx="3" />
+              <path d="M2 10h20" />
+            </svg>
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">مصمم بطاقة اشتراك صالة كمال الأجسام</h1>
+        </div>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">تصميم مطفي احترافي بمقاس البطاقة البنكية (CR80) — النسخة الداكنة والنسخة البيضاء</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btnDownloadPng" type="button" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs sm:text-sm font-semibold text-zinc-100 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          <span>تحميل PNG</span>
+        </button>
+        <button id="btnPrint" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-200 text-xs sm:text-sm font-bold text-zinc-950 transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          <span>طباعة البطاقة</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Layout: Preview + Controls -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left/Main Column: Card Live Preview & Scanner Simulator -->
+      <section class="lg:col-span-7 flex flex-col items-center gap-5">
+
+        <!-- Edition Switcher Bar (Dark / White / Both) -->
+        <div class="no-print w-full flex flex-wrap items-center justify-between gap-2 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2">
+          <span class="text-xs font-semibold text-zinc-400 px-2">نسخة العرض:</span>
+          <div class="flex items-center gap-1.5" role="group" aria-label="اختر نسخة البطاقة">
+            <button type="button" data-edition="both" class="edition-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-zinc-950 border-white">
+              النسختين معاً
+            </button>
+            <button type="button" data-edition="dark" class="edition-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-zinc-950 text-zinc-300 border-zinc-800 hover:border-zinc-600">
+              النسخة الداكنة
+            </button>
+            <button type="button" data-edition="white" class="edition-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-zinc-950 text-zinc-300 border-zinc-800 hover:border-zinc-600">
+              النسخة البيضاء
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Stage -->
+        <div class="print-only-container card-stage w-full flex flex-col items-center justify-center gap-6 p-4 sm:p-7 rounded-2xl bg-zinc-950 border border-zinc-800">
+
+          <!-- DARK EDITION CARD -->
+          <div id="darkCardWrapper" class="w-full flex flex-col items-center gap-2">
+            <div class="no-print w-full max-w-[470px] flex items-center justify-between text-[11px] text-zinc-400 px-1">
+              <span>النسخة الداكنة (Matte Dark)</span>
+              <span class="font-mono-num">85.6 × 53.98 mm</span>
+            </div>
+
+            <div id="membershipCardDark" class="bank-card edition-dark">
+              <div class="card-texture"></div>
+
+              <!-- 1. HEADER: Subscription Title + Verification Badge (No colored pills) -->
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span data-bind="planTitle" class="font-arabic-luxury text-xl sm:text-[23px] font-bold text-white leading-tight truncate">الاشتـراك الشـهـري</span>
+                  <!-- Clean Monochrome Verified Badge -->
+                  <span title="بطاقة موثقة" class="inline-flex items-center justify-center shrink-0">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2L14.6 4.1L17.9 3.7L18.9 6.9L21.7 8.7L20.8 11.9L22 15L19.4 17.1L19 20.4L15.7 20.8L13.5 23.2L10.5 21.8L7.3 22.8L5.5 20L2.3 19.1L2.7 15.8L0.6 13.2L2.5 10.5L2.1 7.2L5.3 6.2L7.1 3.4L10.3 4.3L12 2Z" fill="#E4E4E7"/>
+                      <path d="M8.5 12.3L10.8 14.6L15.8 9.4" stroke="#111215" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- Matte Metallic Chip -->
+                <svg class="w-7 h-5 shrink-0 opacity-80" viewBox="0 0 36 26" fill="none">
+                  <rect x="0.75" y="0.75" width="34.5" height="24.5" rx="4.5" fill="#27272A" stroke="#71717A" stroke-width="1"/>
+                  <path d="M12 1V25M24 1V25M1 9H12M24 9H35M1 17H12M24 17H35" stroke="#52525B" stroke-width="1"/>
+                </svg>
+              </div>
+
+              <!-- 2. BODY: Professional Grid System -->
+              <div class="relative z-10 flex flex-col gap-2 my-auto py-1">
+                <div class="card-grid-names">
+                  <div class="grid-cell">
+                    <div class="cell-label">الاسم</div>
+                    <div data-bind="firstName" class="cell-value-name">أمـيـن</div>
+                  </div>
+                  <div class="grid-cell">
+                    <div class="cell-label">اللقب</div>
+                    <div data-bind="lastName" class="cell-value-name">بن عـلـي</div>
+                  </div>
+                </div>
+
+                <div class="card-grid-meta">
+                  <div class="grid-cell-meta">
+                    <div class="cell-label">الرقم التسلسلي</div>
+                    <div data-bind="serial" class="cell-value-meta font-mono-num">SN-270842</div>
+                  </div>
+                  <div class="grid-cell-meta">
+                    <div class="cell-label">رقم المشترك</div>
+                    <div data-bind="memberId" class="cell-value-meta font-mono-num">#4091</div>
+                  </div>
+                  <div class="grid-cell-meta">
+                    <div class="cell-label">رقم الهاتف</div>
+                    <div data-bind="phone" class="cell-value-meta font-mono-num">0554 82 19 40</div>
+                  </div>
+                  <div class="grid-cell-meta">
+                    <div class="cell-label">أيام الاشتراك</div>
+                    <div data-bind="days" class="cell-value-meta cell-value-days">30 يوم</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. FOOTER: Full-Width Long Barcode -->
+              <div class="relative z-10">
+                <div class="barcode-strip">
+                  <div data-bind="laser" class="scan-laser"></div>
+                  <svg data-bind="barcodeSvg" class="w-full h-9 sm:h-10 block" preserveAspectRatio="none" aria-label="باركود الاشتراك"></svg>
+                  <div data-bind="barcodeText" class="text-[9px] text-zinc-900 font-bold text-center tracking-[0.22em] font-mono-num leading-none mt-0.5">SN-270842-4091</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WHITE EDITION CARD -->
+          <div id="whiteCardWrapper" class="w-full flex flex-col items-center gap-2">
+            <div class="no-print w-full max-w-[470px] flex items-center justify-between text-[11px] text-zinc-400 px-1">
+              <span>النسخة البيضاء (Matte White)</span>
+              <span class="font-mono-num">85.6 × 53.98 mm</span>
+            </div>
+
+            <div id="membershipCardWhite" class="bank-card edition-white">
+              <div class="card-texture"></div>
+
+              <!-- 1. HEADER: Subscription Title + Verification Badge -->
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span data-bind="planTitle" class="font-arabic-luxury text-xl sm:text-[23px] font-bold text-zinc-950 leading-tight truncate">الاشتـراك الشـهـري</span>
+                  <!-- Clean Monochrome Verified Badge -->
+                  <span title="بطاقة موثقة" class="inline-flex items-center justify-center shrink-0">
+                    <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2L14.6 4.1L17.9 3.7L18.9 6.9L21.7 8.7L20.8 11.9L22 15L19.4 17.1L19 20.4L15.7 20.8L13.5 23.2L10.5 21.8L7.3 22.8L5.5 20L2.3 19.1L2.7 15.8L0.6 13.2L2.5 10.5L2.1 7.2L5.3 6.2L7.1 3.4L10.3 4.3L12 2Z" fill="#18181B"/>
+                      <path d="M8.5 12.3L10.8 14.6L15.8 9.4" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- Matte Silver Chip -->
+                <svg class="w-7 h-5 shrink-0 opacity-85" viewBox="0 0 36 26" fill="none">
+                  <rect x="0.75" y="0.75" width="34.5" height="24.5" rx="4.5" fill="#F4F4F5" stroke="#A1A1AA" stroke-width="1"/>
+                  <path d="M12 1V25M24 1V25M1 9H12M24 9H35M1 17H12M24 17H35" stroke="#D4D4D8" stroke-width="1"/>
+                </svg>
+              </div>
+
+              <!-- 2. BODY: Professional Grid System -->
+              <div class="relative z-10 flex flex-col gap-2 my-auto py-1">
+                <div class="card-grid-names">
+                  <div class="grid-cell">
+                    <div class="cell-label">الاسم</div>
+                    <div data-bind="firstName" class="cell-value-name">أمـيـن</div>
+                  </div>
+                  <div class="grid-cell">
+                    <div class="cell-label">اللقب</div>
+                    <div data-bind="lastName" class="cell-value-name">بن عـلـي</div>
+                  </div>
+                </div>
+
+                <div class="card-grid-meta">
+                  <div class="grid-cell-meta">
+                    <div class="cell-label">الرقم التسلسلي</div>
+                    <div data-bind="serial" class="cell-value-meta font-mono-num">SN-270842</div>
+                  </div>
+                  <div class="grid-cell-meta">
+                    <div class="cell-label">رقم المشترك</div>
+                    <div data-bind="memberId" class="cell-value-meta font-mono-num">#4091</div>
+                  </div>
+                  <div class="grid-cell-meta">
+                    <div class="cell-label">رقم الهاتف</div>
+                    <div data-bind="phone" class="cell-value-meta font-mono-num">0554 82 19 40</div>
+                  </div>
+                  <div class="grid-cell-meta">
+                    <div class="cell-label">أيام الاشتراك</div>
+                    <div data-bind="days" class="cell-value-meta cell-value-days">30 يوم</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. FOOTER: Full-Width Long Barcode -->
+              <div class="relative z-10">
+                <div class="barcode-strip">
+                  <div data-bind="laser" class="scan-laser"></div>
+                  <svg data-bind="barcodeSvg" class="w-full h-9 sm:h-10 block" preserveAspectRatio="none" aria-label="باركود الاشتراك"></svg>
+                  <div data-bind="barcodeText" class="text-[9px] text-zinc-900 font-bold text-center tracking-[0.22em] font-mono-num leading-none mt-0.5">SN-270842-4091</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Barcode Check-in Simulator -->
+        <div class="no-print w-full rounded-2xl bg-zinc-900/80 border border-zinc-800 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-bold text-white">محاكاة مسح الباركود عند الدخول للقاعة</h2>
+              <p class="text-xs text-zinc-400 mt-0.5">كل مسحة للباركود تخصم حصة واحدة تلقائياً من رصيد أيام الاشتراك.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnScan" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M4 12h16" />
+                </svg>
+                <span>مسح الباركود (خصم حصة)</span>
+              </button>
+              <button id="btnResetDays" type="button" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-semibold text-zinc-200 transition cursor-pointer">
+                تجديد الرصيد
+              </button>
+            </div>
+          </div>
+
+          <!-- Check-in Log -->
+          <div class="mt-3 pt-3 border-t border-zinc-800">
+            <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
+              <span>سجل الدخول (الحصص المخصومة)</span>
+              <span id="scanCounter" class="font-semibold text-zinc-200">0 حصص مسجلة</span>
+            </div>
+            <div id="scanLog" class="space-y-1.5 max-h-28 overflow-y-auto text-xs text-zinc-400">
+              <div class="text-zinc-500">لم يتم مسح البطاقة بعد — اضغط "مسح الباركود" لتجربة خصم حصة.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Customization Controls -->
+      <aside class="no-print lg:col-span-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 p-5 space-y-5">
+        <div>
+          <h2 class="text-sm font-bold text-white mb-3">1. نوع الاشتراك (الهيدر)</h2>
+          <div class="grid grid-cols-3 gap-2" role="group" aria-label="نوع الاشتراك">
+            <button type="button" data-plan="monthly" class="plan-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white text-zinc-950 border-white">
+              الاشتراك الشهري
+            </button>
+            <button type="button" data-plan="weekly" class="plan-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-zinc-950 border-zinc-800 text-zinc-300 hover:border-zinc-600">
+              الاشتراك الأسبوعي
+            </button>
+            <button type="button" data-plan="yearly" class="plan-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-zinc-950 border-zinc-800 text-zinc-300 hover:border-zinc-600">
+              الاشتراك السنوي
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3.5 pt-3 border-t border-zinc-800">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-white">2. بيانات المشترك (النظام الشبكي)</h2>
+            <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-300 cursor-pointer select-none">
+              <input id="toggleKashida" type="checkbox" checked class="accent-white w-3.5 h-3.5 rounded cursor-pointer" />
+              <span>تطويل نهايات الحروف</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="inputFirstName" class="block text-xs font-medium text-zinc-400 mb-1">الاسم</label>
+              <input id="inputFirstName" type="text" value="أمين" maxlength="20" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-zinc-500 transition" />
+            </div>
+            <div>
+              <label for="inputLastName" class="block text-xs font-medium text-zinc-400 mb-1">اللقب</label>
+              <input id="inputLastName" type="text" value="بن علي" maxlength="20" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-zinc-500 transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="inputSerial" class="block text-xs font-medium text-zinc-400 mb-1">الرقم التسلسلي</label>
+              <input id="inputSerial" type="text" value="SN-270842" maxlength="16" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm text-white font-mono-num focus:outline-none focus:border-zinc-500 transition" />
+            </div>
+            <div>
+              <label for="inputMemberId" class="block text-xs font-medium text-zinc-400 mb-1">رقم المشترك / الزبون</label>
+              <input id="inputMemberId" type="text" value="#4091" maxlength="12" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm text-white font-mono-num focus:outline-none focus:border-zinc-500 transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="inputPhone" class="block text-xs font-medium text-zinc-400 mb-1">رقم الهاتف</label>
+              <input id="inputPhone" type="text" value="0554 82 19 40" maxlength="18" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm text-white font-mono-num focus:outline-none focus:border-zinc-500 transition" />
+            </div>
+            <div>
+              <label for="inputDays" class="block text-xs font-medium text-zinc-400 mb-1">عدد أيام الاشتراك</label>
+              <input id="inputDays" type="number" min="0" max="999" value="30" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm text-white font-mono-num focus:outline-none focus:border-zinc-500 transition" />
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-zinc-800 flex items-center justify-between gap-2">
+          <button id="btnRandomSerial" type="button" class="text-xs font-semibold text-zinc-300 hover:text-white transition cursor-pointer flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>توليد رقم تسلسلي وباركود جديد</span>
+          </button>
+          <span class="text-[11px] text-zinc-500 font-mono-num">Code 128</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Hidden canvas for PNG export -->
+  <canvas id="exportCanvas" width="1027" height="648" class="hidden"></canvas>
+
+  <script>
+    // =========================================================
+    // 1. Real Code 128B Barcode Encoder (Dependency-Free)
+    // =========================================================
+    const CODE128_PATTERNS = [
+      "212222","222122","222221","121223","121322","131222","122213","122312","132212","221213",
+      "221312","231212","112232","122132","122231","113222","123122","123221","223211","221132",
+      "221231","213212","223112","312131","311222","321122","321221","312212","322112","322211",
+      "212123","212321","232121","111323","131123","131321","112313","132113","132311","211313",
+      "231113","231311","112133","112331","132131","113123","113321","133121","313121","211331",
+      "231131","213113","213311","213131","311123","311321","331121","312113","312311","332111",
+      "314111","221411","431111","111224","111422","121124","121421","141122","141221","112214",
+      "112412","122114","122411","142112","142211","241211","221114","413111","241112","134111",
+      "111242","121142","121241","114212","124112","124211","411212","421112","421211","212141",
+      "214121","412121","111143","111341","131141","114113","114311","411113","411311","113141",
+      "114131","311141","411131","211412","211214","211232","2331112"
+    ];
+
+    function encodeCode128B(text) {
+      const clean = (text || "GYM-0001").replace(/[^\x20-\x7E]/g, "").trim() || "GYM-0001";
+      const startCode = 104;
+      let checksum = startCode;
+      const codes = [startCode];
+
+      for (let i = 0; i < clean.length; i++) {
+        const val = clean.charCodeAt(i) - 32;
+        if (val >= 0 && val <= 94) {
+          codes.push(val);
+          checksum += val * (i + 1);
+        }
+      }
+      codes.push(checksum % 103);
+      codes.push(106);
+
+      let bars = [];
+      let totalWidth = 0;
+      for (const code of codes) {
+        const pat = CODE128_PATTERNS[code];
+        for (let j = 0; j < pat.length; j++) {
+          const w = parseInt(pat[j], 10);
+          bars.push({ isBar: j % 2 === 0, width: w });
+          totalWidth += w;
+        }
+      }
+      return { bars, totalWidth, clean };
+    }
+
+    function renderBarcodeSVG(svgEl, text) {
+      const { bars, totalWidth } = encodeCode128B(text);
+      const quietZone = 8;
+      const fullW = totalWidth + quietZone * 2;
+      const height = 44;
+
+      svgEl.setAttribute("viewBox", `0 0 ${fullW} ${height}`);
+      let x = quietZone;
+      let rects = "";
+      for (const b of bars) {
+        if (b.isBar) {
+          rects += `<rect x="${x}" y="0" width="${b.width}" height="${height}" fill="#111215"/>`;
+        }
+        x += b.width;
+      }
+      svgEl.innerHTML = rects;
+    }
+
+    // =========================================================
+    // 2. Arabic Elongated Terminal (Kashida / تطويل) Formatter
+    // =========================================================
+    const CONNECTING_LEFT = new Set([
+      "ب","ت","ث","ج","ح","خ","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","ي","ئ","ـ"
+    ]);
+    const ARABIC_LETTER = /[\u0621-\u064A]/;
+
+    function applyArabicKashida(text, enabled) {
+      const trimmed = (text || "").trim();
+      if (!trimmed) return "—";
+      if (!enabled) return trimmed;
+      if (trimmed.includes("ـ")) return trimmed;
+
+      // Elegantly stretch the last connecting letter before the final letter of each word
+      return trimmed
+        .split(/\s+/)
+        .map((word) => {
+          const chars = Array.from(word);
+          if (chars.length < 3) return word;
+          for (let i = chars.length - 2; i >= 1; i--) {
+            if (CONNECTING_LEFT.has(chars[i]) && ARABIC_LETTER.test(chars[i + 1])) {
+              // Avoid splitting lam-alif ligature
+              if (chars[i] === "ل" && "اأإآ".includes(chars[i + 1])) continue;
+              chars.splice(i + 1, 0, "ـ", "ـ");
+              break;
+            }
+          }
+          return chars.join("");
+        })
+        .join(" ");
+    }
+
+    // =========================================================
+    // 3. App State & Plan Presets
+    // =========================================================
+    const PLANS = {
+      monthly: {
+        title: "الاشتراك الشهري",
+        titleKashida: "الاشتـراك الشـهـري",
+        defaultDays: 30
+      },
+      weekly: {
+        title: "الاشتراك الأسبوعي",
+        titleKashida: "الاشتـراك الأسبـوعـي",
+        defaultDays: 7
+      },
+      yearly: {
+        title: "الاشتراك السنوي",
+        titleKashida: "الاشتـراك السـنـوي",
+        defaultDays: 365
+      }
+    };
+
+    const state = {
+      plan: "monthly",
+      edition: "both", // 'both' | 'dark' | 'white'
+      kashida: true,
+      firstName: "أمين",
+      lastName: "بن علي",
+      serial: "SN-270842",
+      memberId: "#4091",
+      phone: "0554 82 19 40",
+      days: 30,
+      scans: []
+    };
+
+    // DOM Elements
+    const darkCardWrapper = document.getElementById("darkCardWrapper");
+    const whiteCardWrapper = document.getElementById("whiteCardWrapper");
+    const scanLog = document.getElementById("scanLog");
+    const scanCounter = document.getElementById("scanCounter");
+
+    const inputFirstName = document.getElementById("inputFirstName");
+    const inputLastName = document.getElementById("inputLastName");
+    const inputSerial = document.getElementById("inputSerial");
+    const inputMemberId = document.getElementById("inputMemberId");
+    const inputPhone = document.getElementById("inputPhone");
+    const inputDays = document.getElementById("inputDays");
+    const toggleKashida = document.getElementById("toggleKashida");
+    const planButtons = document.querySelectorAll(".plan-btn");
+    const editionButtons = document.querySelectorAll(".edition-btn");
+
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("toast");
+      const dot = document.getElementById("toastDot");
+      const text = document.getElementById("toastMsg");
+      text.textContent = msg;
+      dot.className = isError ? "w-2 h-2 rounded-full bg-rose-400" : "w-2 h-2 rounded-full bg-zinc-200";
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function playBeep(success = true) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = success ? 1180 : 320;
+        gain.gain.setValueAtTime(0.07, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function getBarcodePayload() {
+      const s = (state.serial || "SN-0000").replace(/[^A-Za-z0-9-]/g, "");
+      const m = (state.memberId || "0000").replace(/[^A-Za-z0-9]/g, "");
+      return `${s}-${m}`.toUpperCase();
+    }
+
+    function formatDaysLabel(n) {
+      const num = Math.max(0, Number(n) || 0);
+      if (num === 0) return "منتهي (0)";
+      if (num === 1) return "يوم واحد";
+      if (num === 2) return "يومان";
+      if (num >= 3 && num <= 10) return `${num} أيام`;
+      return `${num} يوم`;
+    }
+
+    function renderCard() {
+      const cfg = PLANS[state.plan];
+      const displayTitle = state.kashida ? cfg.titleKashida : cfg.title;
+      const displayFirst = applyArabicKashida(state.firstName, state.kashida);
+      const displayLast = applyArabicKashida(state.lastName, state.kashida);
+      const displayDays = formatDaysLabel(state.days);
+      const payload = getBarcodePayload();
+
+      // Update both Dark and White cards in sync
+      document.querySelectorAll('[data-bind="planTitle"]').forEach((el) => (el.textContent = displayTitle));
+      document.querySelectorAll('[data-bind="firstName"]').forEach((el) => (el.textContent = displayFirst));
+      document.querySelectorAll('[data-bind="lastName"]').forEach((el) => (el.textContent = displayLast));
+      document.querySelectorAll('[data-bind="serial"]').forEach((el) => (el.textContent = state.serial.trim() || "—"));
+      document.querySelectorAll('[data-bind="memberId"]').forEach((el) => (el.textContent = state.memberId.trim() || "—"));
+      document.querySelectorAll('[data-bind="phone"]').forEach((el) => (el.textContent = state.phone.trim() || "—"));
+      document.querySelectorAll('[data-bind="days"]').forEach((el) => (el.textContent = displayDays));
+      document.querySelectorAll('[data-bind="barcodeSvg"]').forEach((svg) => renderBarcodeSVG(svg, payload));
+      document.querySelectorAll('[data-bind="barcodeText"]').forEach((el) => (el.textContent = payload));
+
+      // Edition visibility
+      if (state.edition === "dark") {
+        darkCardWrapper.classList.remove("hidden", "card-wrapper-hidden");
+        whiteCardWrapper.classList.add("hidden", "card-wrapper-hidden");
+      } else if (state.edition === "white") {
+        darkCardWrapper.classList.add("hidden", "card-wrapper-hidden");
+        whiteCardWrapper.classList.remove("hidden", "card-wrapper-hidden");
+      } else {
+        darkCardWrapper.classList.remove("hidden", "card-wrapper-hidden");
+        whiteCardWrapper.classList.remove("hidden", "card-wrapper-hidden");
+      }
+
+      // Edition switcher buttons
+      editionButtons.forEach((btn) => {
+        const active = btn.dataset.edition === state.edition;
+        btn.className = active
+          ? "edition-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-zinc-950 border-white"
+          : "edition-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-zinc-950 text-zinc-300 border-zinc-800 hover:border-zinc-600";
+      });
+
+      // Plan buttons active state (monochrome refined)
+      planButtons.forEach((btn) => {
+        const active = btn.dataset.plan === state.plan;
+        btn.className = active
+          ? "plan-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white text-zinc-950 border-white"
+          : "plan-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer bg-zinc-950 border-zinc-800 text-zinc-300 hover:border-zinc-600";
+      });
+
+      // Scan Log
+      scanCounter.textContent = `${state.scans.length} ${state.scans.length === 1 ? "حصة مسجلة" : "حصص مسجلة"}`;
+      if (state.scans.length === 0) {
+        scanLog.innerHTML = `<div class="text-zinc-500">لم يتم مسح البطاقة بعد — اضغط "مسح الباركود" لتجربة خصم حصة.</div>`;
+      } else {
+        scanLog.innerHTML = state.scans
+          .map(
+            (item) => `
+            <div class="flex items-center justify-between bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5">
+              <span class="text-zinc-200 font-medium">تم الدخول وخصم حصة — المتبقي: <strong class="text-white">${item.remaining}</strong></span>
+              <span class="text-[11px] text-zinc-400 font-mono-num">${item.time}</span>
+            </div>`
+          )
+          .join("");
+      }
+    }
+
+    // =========================================================
+    // 4. Event Listeners
+    // =========================================================
+    editionButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.edition = btn.dataset.edition;
+        renderCard();
+      });
+    });
+
+    planButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.plan;
+        state.plan = p;
+        state.days = PLANS[p].defaultDays;
+        inputDays.value = state.days;
+        renderCard();
+        showToast(`تم التبديل إلى ${PLANS[p].title}`);
+      });
+    });
+
+    toggleKashida.addEventListener("change", (e) => {
+      state.kashida = e.target.checked;
+      renderCard();
+    });
+
+    inputFirstName.addEventListener("input", (e) => {
+      state.firstName = e.target.value;
+      renderCard();
+    });
+
+    inputLastName.addEventListener("input", (e) => {
+      state.lastName = e.target.value;
+      renderCard();
+    });
+
+    inputSerial.addEventListener("input", (e) => {
+      state.serial = e.target.value;
+      renderCard();
+    });
+
+    inputMemberId.addEventListener("input", (e) => {
+      state.memberId = e.target.value;
+      renderCard();
+    });
+
+    inputPhone.addEventListener("input", (e) => {
+      state.phone = e.target.value;
+      renderCard();
+    });
+
+    inputDays.addEventListener("input", (e) => {
+      const val = parseInt(e.target.value, 10);
+      state.days = isNaN(val) ? 0 : Math.max(0, Math.min(999, val));
+      renderCard();
+    });
+
+    document.getElementById("btnRandomSerial").addEventListener("click", () => {
+      const randSerial = Math.floor(100000 + Math.random() * 900000);
+      const randMember = Math.floor(1000 + Math.random() * 9000);
+      state.serial = `SN-${randSerial}`;
+      state.memberId = `#${randMember}`;
+      inputSerial.value = state.serial;
+      inputMemberId.value = state.memberId;
+      renderCard();
+      showToast("تم توليد رقم تسلسلي وباركود جديد");
+    });
+
+    document.getElementById("btnScan").addEventListener("click", () => {
+      document.querySelectorAll('[data-bind="laser"]').forEach((laser) => {
+        laser.classList.remove("scanning");
+        void laser.offsetWidth;
+        laser.classList.add("scanning");
+      });
+
+      if (state.days <= 0) {
+        playBeep(false);
+        showToast("انتهى رصيد الاشتراك! يرجى تجديد البطاقة.", true);
+        return;
+      }
+
+      playBeep(true);
+      state.days -= 1;
+      inputDays.value = state.days;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      state.scans.unshift({ remaining: formatDaysLabel(state.days), time: timeStr });
+      if (state.scans.length > 20) state.scans.pop();
+
+      renderCard();
+      document.querySelectorAll('[data-bind="days"]').forEach((el) => {
+        el.classList.remove("days-flash");
+        void el.offsetWidth;
+        el.classList.add("days-flash");
+      });
+      showToast(`تم مسح الباركود بنجاح — المتبقي ${formatDaysLabel(state.days)}`);
+    });
+
+    document.getElementById("btnResetDays").addEventListener("click", () => {
+      state.days = PLANS[state.plan].defaultDays;
+      inputDays.value = state.days;
+      state.scans = [];
+      renderCard();
+      showToast(`تم تجديد الرصيد إلى ${formatDaysLabel(state.days)}`);
+    });
+
+    document.getElementById("btnPrint").addEventListener("click", () => {
+      window.print();
+    });
+
+    // =========================================================
+    // 5. High-Resolution Matte PNG Export (Dark & White)
+    // =========================================================
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function exportCardPng(editionMode) {
+      const canvas = document.getElementById("exportCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const cfg = PLANS[state.plan];
+      const isWhite = editionMode === "white";
+
+      const palette = isWhite
+        ? {
+            bg: "#FFFFFF",
+            gridLine: "rgba(17,18,21,0.03)",
+            textPrimary: "#111215",
+            textLabel: "#52525B",
+            cellBg: "#F6F7F9",
+            cellBorder: "#E4E4E7",
+            badgeFill: "#18181B",
+            badgeCheck: "#FFFFFF",
+            chipBg: "#F4F4F5",
+            chipStroke: "#A1A1AA",
+            outerBorder: "#D4D4D8"
+          }
+        : {
+            bg: "#121316",
+            gridLine: "rgba(255,255,255,0.025)",
+            textPrimary: "#F9FAFB",
+            textLabel: "#9CA3AF",
+            cellBg: "#181A1F",
+            cellBorder: "rgba(255,255,255,0.11)",
+            badgeFill: "#E4E4E7",
+            badgeCheck: "#111215",
+            chipBg: "#27272A",
+            chipStroke: "#71717A",
+            outerBorder: "rgba(255,255,255,0.16)"
+          };
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.save();
+      roundRect(ctx, 0, 0, W, H, 34);
+      ctx.clip();
+
+      // Pure matte background (zero glow, zero glare)
+      ctx.fillStyle = palette.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle architectural grid lines
+      ctx.strokeStyle = palette.gridLine;
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 40) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 0; gy < H; gy += 40) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      // Header: Plan Title (Amiri Luxury Arabic)
+      const displayTitle = state.kashida ? cfg.titleKashida : cfg.title;
+      ctx.direction = "rtl";
+      ctx.textAlign = "right";
+      ctx.fillStyle = palette.textPrimary;
+      ctx.font = '700 48px "Amiri", serif';
+      ctx.fillText(displayTitle, W - 44, 86);
+
+      // Verified badge next to title
+      const titleW = ctx.measureText(displayTitle).width;
+      const badgeX = W - 44 - titleW - 28;
+      const badgeY = 70;
+      ctx.beginPath();
+      ctx.arc(badgeX, badgeY, 16, 0, Math.PI * 2);
+      ctx.fillStyle = palette.badgeFill;
+      ctx.fill();
+      ctx.strokeStyle = palette.badgeCheck;
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(badgeX - 6, badgeY + 1);
+      ctx.lineTo(badgeX - 1.5, badgeY + 5.5);
+      ctx.lineTo(badgeX + 7, badgeY - 5.5);
+      ctx.stroke();
+
+      // Matte EMV Chip on left
+      roundRect(ctx, 44, 44, 66, 46, 9);
+      ctx.fillStyle = palette.chipBg;
+      ctx.fill();
+      ctx.strokeStyle = palette.chipStroke;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Row 1 Grid: First Name & Last Name
+      const padX = 44;
+      const gap = 18;
+      const row1Y = 140;
+      const row1H = 112;
+      const halfW = (W - padX * 2 - gap) / 2;
+
+      const drawCell = (x, y, w, h, label, value, mode = "ar", valSize = 36) => {
+        roundRect(ctx, x, y, w, h, 16);
+        ctx.fillStyle = palette.cellBg;
+        ctx.fill();
+        ctx.strokeStyle = palette.cellBorder;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.direction = "rtl";
+        ctx.textAlign = "right";
+        ctx.fillStyle = palette.textLabel;
+        ctx.font = '600 17px "IBM Plex Sans Arabic", sans-serif';
+        ctx.fillText(label, x + w - 18, y + 34);
+
+        ctx.fillStyle = palette.textPrimary;
+        if (mode === "mono") {
+          ctx.direction = "ltr";
+          ctx.textAlign = "right";
+          ctx.font = `700 ${valSize}px "JetBrains Mono", monospace`;
+        } else {
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+          ctx.font = `700 ${valSize}px "Amiri", serif`;
+        }
+        ctx.fillText(value, x + w - 18, y + h - 20);
+      };
+
+      const displayFirst = applyArabicKashida(state.firstName, state.kashida);
+      const displayLast = applyArabicKashida(state.lastName, state.kashida);
+
+      drawCell(padX + halfW + gap, row1Y, halfW, row1H, "الاسم", displayFirst, "ar", 38);
+      drawCell(padX, row1Y, halfW, row1H, "اللقب", displayLast, "ar", 38);
+
+      // Row 2 Grid: 4 columns
+      const row2Y = 272;
+      const row2H = 104;
+      const colGap = 14;
+      const totalInnerW = W - padX * 2 - colGap * 3;
+      const colWeights = [1.05, 0.82, 1.28, 0.85];
+      const weightSum = colWeights.reduce((a, b) => a + b, 0);
+      const metaItems = [
+        { label: "الرقم التسلسلي", val: state.serial || "—", mode: "mono", size: 21 },
+        { label: "رقم المشترك", val: state.memberId || "—", mode: "mono", size: 21 },
+        { label: "رقم الهاتف", val: state.phone || "—", mode: "mono", size: 21 },
+        { label: "أيام الاشتراك", val: formatDaysLabel(state.days), mode: "ar", size: 28 }
+      ];
+
+      let cursorRight = W - padX;
+      metaItems.forEach((item, idx) => {
+        const cw = (totalInnerW * colWeights[idx]) / weightSum;
+        const x = cursorRight - cw;
+        drawCell(x, row2Y, cw, row2H, item.label, item.val, item.mode, item.size);
+        cursorRight = x - colGap;
+      });
+
+      // Footer: Barcode Strip
+      const stripY = 418;
+      const stripH = 184;
+      roundRect(ctx, padX, stripY, W - padX * 2, stripH, 16);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      if (isWhite) {
+        ctx.strokeStyle = "#D4D4D8";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      const payload = getBarcodePayload();
+      const { bars, totalWidth } = encodeCode128B(payload);
+      const bcPadX = 36;
+      const bcAvailW = W - padX * 2 - bcPadX * 2;
+      const unitW = bcAvailW / totalWidth;
+      let bx = padX + bcPadX;
+      ctx.fillStyle = "#111215";
+      for (const b of bars) {
+        if (b.isBar) {
+          ctx.fillRect(bx, stripY + 18, Math.max(1, b.width * unitW), 116);
+        }
+        bx += b.width * unitW;
+      }
+
+      ctx.direction = "ltr";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#111215";
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.fillText(payload, W / 2, stripY + 164);
+
+      // Outer border
+      roundRect(ctx, 1, 1, W - 2, H - 2, 34);
+      ctx.strokeStyle = palette.outerBorder;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      const link = document.createElement("a");
+      link.download = `gym-card-${editionMode}-${payload}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    document.getElementById("btnDownloadPng").addEventListener("click", () => {
+      if (state.edition === "both") {
+        exportCardPng("dark");
+        setTimeout(() => exportCardPng("white"), 250);
+        showToast("تم تحميل النسختين الداكنة والبيضاء (PNG)");
+      } else {
+        exportCardPng(state.edition);
+        showToast(state.edition === "white" ? "تم تحميل النسخة البيضاء (PNG)" : "تم تحميل النسخة الداكنة (PNG)");
+      }
+    });
+
+    // Initial render
+    renderCard();
+  </script>
+</body>
+</html>

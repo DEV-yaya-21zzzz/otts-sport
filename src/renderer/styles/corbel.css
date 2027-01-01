@@ -1,0 +1,441 @@
+/* =========================================================================
+   OTTS Gym Pro — ERP-OTTS-VII Inspired Design System (RTL & LTR, Light & Dark)
+   Supports 6 palettes (apple, royal, emerald, petrol, sport, mono),
+   3 corner radii (sharp, medium, pill), 3 font scales (sm, md, lg),
+   and smooth CSS 3D CR80 card flip classes.
+   ========================================================================= */
+
+.cb {
+  --cb-bg: #f5f5f7;
+  --cb-surface: #ffffff;
+  --cb-surface-2: #f4f5f8;
+  --cb-well: #eceef2;
+  --cb-float: #ffffff;
+  --cb-line: #e4e6eb;
+  --cb-line-2: #d2d6de;
+  --cb-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --cb-shadow-pop: 0 18px 42px -14px rgba(17, 24, 39, 0.24);
+
+  --cb-text: #111215;
+  --cb-muted: #52555f;
+  --cb-faint: #6b7280;
+
+  /* Default: Apple Gallery blue (#0066cc) */
+  --cb-primary: #0066cc;
+  --cb-primary-ink: #004c99;
+  --cb-primary-soft: #e8f2fc;
+  --cb-pill: #0066cc;
+  --cb-on-pill: #ffffff;
+  --cb-ocean: #0c1f35;
+  --cb-oc-1: #60a5fa;
+
+  /* Semantic statuses */
+  --cb-up: #047857;
+  --cb-up-soft: #ecfdf5;
+  --cb-down: #b91c1c;
+  --cb-down-soft: #fef2f2;
+  --cb-warn: #b45309;
+  --cb-warn-soft: #fffbeb;
+
+  /* Radius & typography tokens */
+  --cb-radius-card: 18px;
+  --cb-radius-ctl: 12px;
+  --cb-font-size: 14px;
+
+  color-scheme: light;
+  color: var(--cb-text);
+  background: var(--cb-bg);
+  font-family: var(--font-sans, 'IBM Plex Sans Arabic', 'Rubik', 'Archivo', system-ui, sans-serif);
+  font-size: var(--cb-font-size);
+  font-weight: 500;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Radius presets */
+.cb[data-radius='sharp'] {
+  --cb-radius-card: 6px;
+  --cb-radius-ctl: 4px;
+}
+.cb[data-radius='medium'] {
+  --cb-radius-card: 12px;
+  --cb-radius-ctl: 8px;
+}
+.cb[data-radius='pill'] {
+  --cb-radius-card: 18px;
+  --cb-radius-ctl: 12px;
+}
+
+/* Font scale presets */
+.cb[data-font-scale='sm'] {
+  --cb-font-size: 13px;
+}
+.cb[data-font-scale='md'] {
+  --cb-font-size: 14px;
+}
+.cb[data-font-scale='lg'] {
+  --cb-font-size: 15.5px;
+}
+
+/* ── Dark Base ── */
+.cb[data-theme='dark'] {
+  --cb-bg: #050507;
+  --cb-surface: #111216;
+  --cb-surface-2: #181a20;
+  --cb-well: #1e2128;
+  --cb-float: #15171c;
+  --cb-line: rgba(255, 255, 255, 0.09);
+  --cb-line-2: rgba(255, 255, 255, 0.16);
+  --cb-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --cb-shadow-pop: 0 22px 48px -16px rgba(0, 0, 0, 0.78);
+
+  --cb-text: #f4f4f5;
+  --cb-muted: #a1a1aa;
+  --cb-faint: #8e8e98;
+
+  --cb-primary: #3b82f6;
+  --cb-primary-ink: #93c5fd;
+  --cb-primary-soft: rgba(59, 130, 246, 0.16);
+  --cb-pill: #3b82f6;
+  --cb-on-pill: #ffffff;
+  --cb-ocean: #101926;
+  --cb-oc-1: #60a5fa;
+
+  --cb-up: #34d399;
+  --cb-up-soft: rgba(16, 185, 129, 0.14);
+  --cb-down: #f87171;
+  --cb-down-soft: rgba(239, 68, 68, 0.15);
+  --cb-warn: #fbbf24;
+  --cb-warn-soft: rgba(245, 158, 11, 0.15);
+
+  color-scheme: dark;
+}
+
+/* ── Palette: Apple Gallery (#0066cc) ── */
+.cb[data-palette='apple'] {
+  --cb-bg: #f5f5f7;
+  --cb-primary: #0066cc;
+  --cb-primary-ink: #004c99;
+  --cb-primary-soft: #e6f0fb;
+  --cb-pill: #0066cc;
+  --cb-on-pill: #ffffff;
+}
+.cb[data-palette='apple'][data-theme='dark'] {
+  --cb-bg: #000000;
+  --cb-surface: #111113;
+  --cb-surface-2: #18181b;
+  --cb-well: #202024;
+  --cb-primary: #2997ff;
+  --cb-primary-ink: #99ceff;
+  --cb-primary-soft: rgba(41, 151, 255, 0.16);
+  --cb-pill: #2997ff;
+  --cb-on-pill: #05080d;
+}
+
+/* ── Palette: Royal Classic (#1d4ed8) ── */
+.cb[data-palette='royal'] {
+  --cb-bg: #f4f3ef;
+  --cb-primary: #1d4ed8;
+  --cb-primary-ink: #1e40af;
+  --cb-primary-soft: #e8eefc;
+  --cb-pill: #1d4ed8;
+  --cb-on-pill: #ffffff;
+}
+.cb[data-palette='royal'][data-theme='dark'] {
+  --cb-bg: #090b10;
+  --cb-surface: #111520;
+  --cb-surface-2: #171d2b;
+  --cb-well: #1e2536;
+  --cb-primary: #60a5fa;
+  --cb-primary-ink: #bfdbfe;
+  --cb-primary-soft: rgba(96, 165, 250, 0.16);
+  --cb-pill: #60a5fa;
+  --cb-on-pill: #070b14;
+}
+
+/* ── Palette: Emerald Business (#047857) ── */
+.cb[data-palette='emerald'] {
+  --cb-bg: #f3f6f4;
+  --cb-primary: #047857;
+  --cb-primary-ink: #065f46;
+  --cb-primary-soft: #e3f3ed;
+  --cb-pill: #047857;
+  --cb-on-pill: #ffffff;
+}
+.cb[data-palette='emerald'][data-theme='dark'] {
+  --cb-bg: #060b09;
+  --cb-surface: #0e1713;
+  --cb-surface-2: #14211b;
+  --cb-well: #1a2b24;
+  --cb-primary: #34d399;
+  --cb-primary-ink: #a7f3d0;
+  --cb-primary-soft: rgba(52, 211, 153, 0.14);
+  --cb-pill: #34d399;
+  --cb-on-pill: #04100b;
+}
+
+/* ── Palette: Modern Petrol (#0f766e) ── */
+.cb[data-palette='petrol'] {
+  --cb-bg: #f2f6f6;
+  --cb-primary: #0f766e;
+  --cb-primary-ink: #115e59;
+  --cb-primary-soft: #e2f2f0;
+  --cb-pill: #0f766e;
+  --cb-on-pill: #ffffff;
+}
+.cb[data-palette='petrol'][data-theme='dark'] {
+  --cb-bg: #070c0d;
+  --cb-surface: #0e1819;
+  --cb-surface-2: #152224;
+  --cb-well: #1b2c2f;
+  --cb-primary: #2dd4bf;
+  --cb-primary-ink: #99f6e4;
+  --cb-primary-soft: rgba(45, 212, 191, 0.15);
+  --cb-pill: #2dd4bf;
+  --cb-on-pill: #041010;
+}
+
+/* ── Palette: Sport (OTTS Orange) ── */
+.cb[data-palette='sport'] {
+  --cb-bg: #f6f6f5;
+  --cb-primary: #c2410c;
+  --cb-primary-ink: #9a3412;
+  --cb-primary-soft: #fff2e8;
+  --cb-pill: #141518;
+  --cb-on-pill: #fafafa;
+  --cb-ocean: #141518;
+  --cb-oc-1: #fb923c;
+}
+.cb[data-palette='sport'][data-theme='dark'] {
+  --cb-bg: #0b0c0e;
+  --cb-surface: #121316;
+  --cb-surface-2: #181a1f;
+  --cb-well: #1d2026;
+  --cb-primary: #fb923c;
+  --cb-primary-ink: #fed7aa;
+  --cb-primary-soft: rgba(249, 115, 22, 0.14);
+  --cb-pill: #f4f4f5;
+  --cb-on-pill: #111215;
+}
+
+/* ── Palette: Mono (pure black & white matte) ── */
+.cb[data-palette='mono'] {
+  --cb-bg: #f5f5f4;
+  --cb-primary: #111215;
+  --cb-primary-ink: #111215;
+  --cb-primary-soft: #ebebea;
+  --cb-pill: #111215;
+  --cb-on-pill: #fafafa;
+}
+.cb[data-palette='mono'][data-theme='dark'] {
+  --cb-bg: #0b0c0e;
+  --cb-surface: #121316;
+  --cb-surface-2: #181a1f;
+  --cb-well: #1f2127;
+  --cb-primary: #f4f4f5;
+  --cb-primary-ink: #f4f4f5;
+  --cb-primary-soft: rgba(255, 255, 255, 0.1);
+  --cb-pill: #f4f4f5;
+  --cb-on-pill: #111215;
+}
+
+/* Keep legacy aliases mapped cleanly */
+.cb[data-palette='ocean'] {
+  --cb-bg: #f2f5f8;
+  --cb-primary: #1d5578;
+  --cb-primary-ink: #173f5f;
+  --cb-primary-soft: #e6eff6;
+  --cb-pill: #14202a;
+  --cb-on-pill: #f4f7f9;
+}
+.cb[data-palette='pastel'] {
+  --cb-bg: #f4f6f5;
+  --cb-primary: #1f5f57;
+  --cb-primary-ink: #194b45;
+  --cb-primary-soft: #e4f0ed;
+  --cb-pill: #19302d;
+  --cb-on-pill: #f4f8f7;
+}
+
+/* ── Surfaces & Controls ── */
+.cb-muted { color: var(--cb-muted); }
+.cb-faint { color: var(--cb-faint); }
+
+.cb-pane {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--cb-radius-card);
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line);
+  box-shadow: var(--cb-shadow);
+}
+
+.cb-float {
+  background: var(--cb-float);
+  border: 1px solid var(--cb-line-2);
+  box-shadow: var(--cb-shadow-pop);
+}
+
+.cb-well {
+  background: var(--cb-well);
+}
+
+.cb-frosted {
+  background: color-mix(in srgb, var(--cb-surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.cb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding-inline: 16px;
+  border-radius: var(--cb-radius-ctl);
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line-2);
+  color: var(--cb-text);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.16s, border-color 0.16s, opacity 0.16s, transform 0.12s;
+}
+.cb-btn:hover { background: var(--cb-surface-2); }
+.cb-btn:active { transform: scale(0.98); }
+.cb-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.cb-btn:focus-visible {
+  outline: 2px solid var(--cb-primary);
+  outline-offset: 2px;
+}
+
+.cb-btn-ink {
+  background: var(--cb-pill);
+  color: var(--cb-on-pill);
+  border-color: var(--cb-pill);
+}
+.cb-btn-ink:hover { opacity: 0.92; background: var(--cb-pill); }
+
+.cb-btn-sport {
+  background: var(--cb-primary);
+  color: #ffffff;
+  border-color: var(--cb-primary);
+}
+.cb-btn-sport:hover { opacity: 0.92; background: var(--cb-primary); }
+.cb[data-theme='dark'] .cb-btn-sport {
+  color: #0b0d12;
+}
+.cb[data-palette='apple'][data-theme='dark'] .cb-btn-sport,
+.cb[data-palette='royal'][data-theme='dark'] .cb-btn-sport {
+  color: #ffffff;
+}
+.cb[data-theme='dark'] .cb-btn-sport:disabled,
+.cb-btn-sport:disabled {
+  background: var(--cb-surface-2);
+  border-color: var(--cb-line-2);
+  color: var(--cb-muted);
+  opacity: 0.65;
+}
+
+.cb-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--cb-muted);
+}
+.cb-btn-ghost:hover {
+  background: var(--cb-well);
+  color: var(--cb-text);
+}
+
+.cb-btn-sm {
+  height: 34px;
+  padding-inline: 12px;
+  font-size: 12.5px;
+}
+
+.cb-input {
+  width: 100%;
+  height: 38px;
+  padding-inline: 12px;
+  border: 1px solid var(--cb-line-2);
+  border-radius: var(--cb-radius-ctl);
+  background: var(--cb-surface);
+  color: var(--cb-text);
+  font: inherit;
+  font-size: 13.5px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.cb-input::placeholder { color: var(--cb-faint); }
+.cb-input:focus {
+  outline: none;
+  border-color: var(--cb-primary);
+  box-shadow: 0 0 0 3px var(--cb-primary-soft);
+}
+.cb-input:disabled { opacity: 0.6; }
+
+.cb-row {
+  transition: background-color 0.12s;
+}
+.cb-row:hover {
+  background: var(--cb-surface-2);
+}
+
+.cb-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cb-line-2) transparent;
+}
+.cb-noscroll {
+  scrollbar-width: none;
+}
+.cb-noscroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── 3D CR80 Membership Card Flip (Check-in Scanner Centerpiece) ── */
+.card-3d-scene {
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+}
+.card-3d-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-3d-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.card-3d-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.card-3d-back {
+  transform: rotateY(180deg);
+}
+.card-3d-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.card-3d-grid-light {
+  background-image:
+    linear-gradient(rgba(17, 18, 21, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 18, 21, 0.035) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
