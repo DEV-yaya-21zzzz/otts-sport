@@ -1,0 +1,47 @@
+@import './corbel.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /* Official OTTS Groupe DESIGN_SYSTEM.md typography tokens */
+  html[lang='ar'] {
+    --font-sans: 'Rubik', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-display: 'Rubik', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+  }
+
+  html[lang='en'] {
+    --font-sans: 'Archivo', 'Rubik', system-ui, -apple-system, sans-serif;
+    --font-display: 'Archivo', 'Rubik', system-ui, -apple-system, sans-serif;
+  }
+
+  body,
+  .cb {
+    font-family: var(--font-sans, 'Rubik', 'Archivo', system-ui, sans-serif);
+    margin: 0;
+  }
+
+  /* Enforce zero letter-spacing on Arabic text so glyphs never disconnect */
+  [dir='rtl'] *:not(.lat):not(.mono):not([dir='ltr']) {
+    letter-spacing: 0 !important;
+  }
+}
+
+.lat {
+  font-family: 'Archivo', system-ui, sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+

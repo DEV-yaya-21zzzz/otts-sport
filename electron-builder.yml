@@ -1,0 +1,23 @@
+appId: dz.ottsgroupe.gympro
+productName: OTTS Gym Pro
+copyright: Copyright © 2026 OTTS Groupe
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asarUnpack:
+  - node_modules/better-sqlite3/**/*
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: OTTS-Gym-Pro-Setup-${version}.exe
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: OTTS Gym Pro
