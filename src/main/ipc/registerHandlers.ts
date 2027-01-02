@@ -114,8 +114,6 @@ export function registerIpcHandlers(db: Database.Database, service: GymService, 
   ipcMain.handle('subscriptions:renew', (_e, input: RenewSubscriptionInput) => {
     return service.renewSubscription(input, requireAuth());
   });
-<<<<<<< HEAD
-=======
   ipcMain.handle('subscriptions:extendEndDate', (_e, subscriptionId: number, newEndsOn: string) => {
     requireAuth();
     return service.extendSubscriptionEndDate(subscriptionId, newEndsOn);
@@ -124,7 +122,6 @@ export function registerIpcHandlers(db: Database.Database, service: GymService, 
     requireAdmin();
     return service.transferSubscription(subscriptionId, toMemberId);
   });
->>>>>>> 5f0c3ac (Initial commit)
 
   // Products & Stock
   ipcMain.handle('products:list', (_e, includeInactive?: boolean) => {
@@ -220,11 +217,7 @@ export function registerIpcHandlers(db: Database.Database, service: GymService, 
     if (!inv) throw new Error('الفاتورة غير موجودة');
     return buildThermalReceiptHtml(inv, service.getSettings());
   });
-<<<<<<< HEAD
-  ipcMain.handle('print:printHtml', async (_e, html: string) => {
-=======
   ipcMain.handle('print:printHtml', async (_e, html: string, _widthMm?: number) => {
->>>>>>> 5f0c3ac (Initial commit)
     requireAuth();
     const settings = service.getSettings();
     const win = new BrowserWindow({

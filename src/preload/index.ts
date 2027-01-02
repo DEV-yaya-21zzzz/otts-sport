@@ -33,13 +33,10 @@ const api: GymApi = {
   },
   subscriptions: {
     renew: (input) => ipcRenderer.invoke('subscriptions:renew', input),
-<<<<<<< HEAD
-=======
     extendEndDate: (subscriptionId, newEndsOn) =>
       ipcRenderer.invoke('subscriptions:extendEndDate', subscriptionId, newEndsOn),
     transfer: (subscriptionId, toMemberId) =>
       ipcRenderer.invoke('subscriptions:transfer', subscriptionId, toMemberId),
->>>>>>> 5f0c3ac (Initial commit)
   },
   products: {
     list: (includeInactive) => ipcRenderer.invoke('products:list', includeInactive),

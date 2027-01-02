@@ -561,8 +561,6 @@ export class GymService {
     return this.getInvoice(invoiceId)!;
   }
 
-<<<<<<< HEAD
-=======
   extendSubscriptionEndDate(subscriptionId: number, newEndsOn: string): void {
     const res = this.db
       .prepare('UPDATE subscriptions SET ends_on = ? WHERE id = ?')
@@ -581,7 +579,6 @@ export class GymService {
     if (res.changes === 0) throw new Error('الاشتراك غير موجود');
   }
 
->>>>>>> 5f0c3ac (Initial commit)
   // ── Products & Stock ──────────────────────────────────────────────────
   listProducts(includeInactive = false): Product[] {
     const sql = `

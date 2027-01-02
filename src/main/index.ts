@@ -25,14 +25,9 @@ function createWindow(): void {
 
   mainWindow.setMenuBarVisibility(false);
 
-<<<<<<< HEAD
-  if (process.env.VITE_DEV_SERVER_URL) {
-    mainWindow.loadURL(process.env.VITE_DEV_SERVER_URL);
-=======
   const devServerUrl = process.env.VITE_DEV_SERVER_URL || (!app.isPackaged ? 'http://127.0.0.1:3000' : '');
   if (devServerUrl) {
     mainWindow.loadURL(devServerUrl);
->>>>>>> 5f0c3ac (Initial commit)
   } else {
     mainWindow.loadFile(path.join(__dirname, '../../dist/index.html'));
   }

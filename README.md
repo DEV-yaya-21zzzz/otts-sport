@@ -19,8 +19,6 @@ npm run build
 npm run test:core
 ```
 
-<<<<<<< HEAD
-=======
 ## تشغيل نسخة سطح المكتب (Electron)
 ```bash
 npm run dev:desktop   # تطوير: خادم Vite + نافذة Electron
@@ -29,7 +27,6 @@ npm run package:win   # بناء مثبّت Windows NSIS داخل مجلد relea
 ```
 قاعدة البيانات `otts-gym.db` تُخزَّن في مجلد `userData` الخاص بالتطبيق (SQLite عبر `better-sqlite3`)، والاتصال بين الواجهة والنواة يمرّ عبر `preload` بـ `contextIsolation` و `sandbox`.
 
->>>>>>> 5f0c3ac (Initial commit)
 ## بناء مثبّت Windows (`.exe`)
 يتم تلقائياً عبر **GitHub Actions** ([release.yml](.github/workflows/release.yml)) عند دفع أي `tag` مثل `v1.0.0`، ويُرفق ملف `SHA256SUMS.txt` للتحقق من سلامة المثبّت.
 

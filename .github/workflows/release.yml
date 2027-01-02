@@ -35,12 +35,6 @@ jobs:
       - name: Run core business logic tests
         run: npm run test:core
 
-<<<<<<< HEAD
-      - name: Rebuild native better-sqlite3 for Electron
-        run: npx @electron/rebuild -f -w better-sqlite3
-
-=======
->>>>>>> 5f0c3ac (Initial commit)
       - name: Package Windows NSIS installer
         run: npx electron-builder --win nsis --publish never
 
